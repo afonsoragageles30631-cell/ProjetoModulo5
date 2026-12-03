@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "1984",
+    "genre": "Ficção",
+    "pages": 328
+  },
+  {
+    "id": 2,
+    "name": "O Hobbit",
+    "genre": "Fantasia",
+    "pages": 310
+  },
+  {
+    "id": 3,
+    "name": "Sapiens",
+    "genre": "Não-Ficção",
+    "pages": 443
+  },
+  {
+    "id": 4,
+    "name": "Clean Code",
+    "genre": "Tecnologia",
+    "pages": 464
+  },
+  {
+    "id": 5,
+    "name": "Duna",
+    "genre": "Ficção",
+    "pages": 688
+  }
+]

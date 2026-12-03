@@ -29,6 +29,19 @@ app.post("/api/livros", (req, res) => {
   res.status(201).json(novo);
 });
 
+app.delete("/api/livros/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const index = livros.findIndex((l) => l.id === id);
+
+  if (index === -1) {
+    return res.status(404).json({ error: "Livro não encontrado." });
+  }
+
+  livros.splice(index, 1);
+  save();
+  res.status(204).end();
+});
+
 app.listen(3001, () => {
   console.log("Servidor iniciado em http://localhost:3001");
 });

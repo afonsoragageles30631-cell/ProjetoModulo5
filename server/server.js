@@ -17,6 +17,18 @@ app.get("/api/livros", (req, res) => {
   res.json(livros);
 });
 
+app.post("/api/livros", (req, res) => {
+  const { name, genre, pages } = req.body;
+  if (!name || !genre || pages < 0 || pages === "") {
+    return res.status(400).json({ error: "Dados inválidos." });
+  }
+
+  const novo = { id: Date.now(), name, genre, pages: Number(pages) };
+  livros.push(novo);
+  save();
+  res.status(201).json(novo);
+});
+
 app.listen(3001, () => {
   console.log("Servidor iniciado em http://localhost:3001");
 });

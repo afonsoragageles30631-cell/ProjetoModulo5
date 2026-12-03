@@ -17,6 +17,20 @@ app.get("/api/livros", (req, res) => {
   res.json(livros);
 });
 
+app.get("/api/livros/estatisticas", (req, res) => {
+  const total = livros.length;
+  const porGenero = {};
+  let somaPaginas = 0;
+
+  for (const l of livros) {
+    porGenero[l.genre] = (porGenero[l.genre] || 0) + 1;
+    somaPaginas += l.pages;
+  }
+
+  const media = total ? Math.round(somaPaginas / total) : 0;
+  res.json({ total, porGenero, media });
+});
+
 app.post("/api/livros", (req, res) => {
   const { name, genre, pages } = req.body;
   if (!name || !genre || pages < 0 || pages === "") {
